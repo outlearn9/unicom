@@ -1,0 +1,19 @@
+INFO:     Will watch for changes in these directories: ['/Users/parasgupta/Documents/github_experiments/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [94105] using WatchFiles
+⚠️  Cloud AI and Personalization services not available - using mock responses only
+INFO:     Started server process [94166]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+⚠️  Cloud AI and Personalization services not available - using mock responses only
+⚠️  Cloud AI and Personalization services not available - using mock responses only
+INFO:     127.0.0.1:58886 - "GET /api/v1/hello HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58889 - "POST /api/v1/mcp/request HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58894 - "POST /api/v1/assistant/chat HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58897 - "POST /api/v1/query/general HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58899 - "GET /api/v1/mcp/capabilities HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58903 - "POST /api/v1/mcp/request HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58906 - "POST /api/v1/query/general HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58909 - "POST /api/v1/browser/automation/multi-step HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58912 - "POST /api/v1/identity/clone HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58915 - "POST /api/v1/identity/clone/clone_1/generate HTTP/1.1" 200 OK

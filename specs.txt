@@ -1,0 +1,153 @@
+UniComm Hub — Product Specification
+
+1) Product Overview
+- Purpose: Unified communications and automation hub combining AI assistance, browser automation, messaging/email/calendar integrations, and meeting workflows.
+- Users: Knowledge workers, operations, PMs needing AI assistance, automation, and integration across tools.
+- Deployment: Local dev by default; backend at http://localhost:8000, frontend at http://localhost:3000.
+
+2) High-Level Architecture
+- Frontend (React + TypeScript)
+  - Key UI modules: Headless Browser Dashboard, Personalization Dashboard, Identity + Browser Dashboard, AI/Assistant, Email, Calendar, MCP, Health/Hello.
+  - API client: axios with base `http://localhost:8000/api/v1` (see `frontend/src/services/api.ts`).
+- Backend (FastAPI)
+  - API prefix: `/api/v1` (see `backend/config.py`).
+  - Routers (see `backend/api/v1/api.py`): hello, ai, mcp, mcp-server, browser, browser-examples, agent, integrations, email, whatsapp, video, recording, preferences, assistant, meeting-insights, personalization.
+- Orchestration/Core Services
+  - Service Registry wires AI, browser, MCP, messaging, meetings (see `backend/core/service_registry.py`).
+  - AI orchestration is cloud-first with fallback (see `backend/core/ai/cloud_ai_service.py`, `llm_manager.py`).
+  - Integrations lifecycle handled by `IntegrationManager` (see `backend/core/integrations.py`).
+
+3) Major Features (with APIs and logic)
+A. Hello & Health
+- GET `/api/v1/hello` → { message, status } (HelloWorldResponse).
+- GET `/health` → system health including AI safety mode (in `main_simple.py`).
+- Frontend component: `HelloWorld.tsx` auto-fetches the message and displays success/error.
+
+B. AI (Text/Analysis, Safety-first)
+- Cloud-only by default; no local model loading (see `backend/core/ai/ai_config.py`).
+- Key endpoints (from `backend/api/v1/endpoints/ai.py` and `main_simple.py`):
+  - POST `/api/v1/ai/generate` → AIResponse with model_used, timestamp.
+  - GET `/api/v1/ai/models` → available models/providers (cloud-only mock if keys absent).
+  - GET `/api/v1/ai/provider-status` → provider availability and fallback order.
+  - Meeting insights and communication helpers via AIService (transcript analyses, suggestions).
+- Logic
+  - LLMManager can call OpenRouter/Groq when configured.
+  - CloudAIService implements provider fallback: OpenAI → Anthropic → Groq → mock (no local fallback by default).
+  - ModelSelection helpers pick models by task category.
+
+C. Personalization (Profiles, Analytics, Recommendations)
+- Endpoints (in `main_simple.py` and `backend/api/v1/endpoints/preferences.py`):
+  - GET `/api/v1/personalization/profile/{user_id}`
+  - POST `/api/v1/personalization/profile/{user_id}`
+  - POST `/api/v1/personalization/track-interaction`
+  - GET `/api/v1/personalization/analytics/{user_id}`
+  - GET `/api/v1/personalization/recommendations/{user_id}`
+- Logic
+  - `PersonaManager` + `PersonalizationEngine` (see `backend/core/ai/user_behavior.py`, `personalization.py`).
+  - Tracks interactions and adapts preferences; mock responses provided if cloud services unavailable.
+- Frontend: `PersonalizationDashboard.tsx` tabs for Profile, Analytics, Recommendations.
+
+D. Headless Browser Automation
+- Endpoints (from `main_simple.py` and likely `backend/api/v1/endpoints/browser.py`):
+  - POST `/api/v1/browser/session` → create session (id).
+  - GET `/api/v1/browser/sessions` → list sessions.
+  - GET `/api/v1/browser/capabilities` → features, limits.
+  - POST `/api/v1/browser/automation/webpage-extract` → structured extraction.
+  - POST `/api/v1/browser/automation/form-fill` → form actions, optional submit.
+  - POST `/api/v1/browser/automation/multi-step` → workflow actions.
+- Logic
+  - `HeadlessBrowserManager` (Playwright) manages sessions, pages, and action execution with result aggregation; session cleanup policy.
+- Frontend: `HeadlessBrowserDashboard.tsx` supports data extraction, form fill, multi-step workflows, sessions/capabilities.
+
+E. Identity Cloning (Mock mode)
+- Endpoints (in `main_simple.py`):
+  - POST `/api/v1/identity/clone` → create clone.
+  - GET `/api/v1/identity/clone/{clone_id}` → clone details.
+  - GET `/api/v1/identity/clones/{user_id}` → list.
+  - POST `/api/v1/identity/clone/{clone_id}/generate` → generate responses from clone.
+- Logic
+  - Mocked responses show potential capabilities (voice, video, personality) with safe defaults and no local heavy models.
+- Frontend: `IdentityCloningDashboard.tsx` and the combined `IdentityAndBrowserDashboard.tsx`.
+
+F. Meetings & Recording
+- Endpoints (in `main_simple.py` and `backend/core/integrations/video`):
+  - POST `/api/v1/meeting/create`, GET `/api/v1/meeting/list`, GET `/api/v1/meeting/{id}`.
+  - POST `/api/v1/meeting/{id}/recording/start`, POST `/api/v1/meeting/{id}/recording/stop`, GET `/api/v1/meeting/{id}/recordings`.
+  - GET `/api/v1/meeting/providers` → Zoom, Google Meet, Teams, Zoho, FaceTime, etc.
+- Logic
+  - `MeetingManager` initializes providers, tracks active meetings and metrics (extensible provider adapters).
+
+G. Messaging & Productivity Integrations
+- Slack: send/update messages, user info, webhooks (signature validation).
+- Microsoft Teams: send/update messages.
+- WhatsApp: send/mark read/profile updates, webhook handling.
+- Email: send and inbox listing (providers: Gmail, Outlook, Yahoo, Zoho, iCloud).
+- Calendar: events list/create (providers: Google, Apple, Outlook, Yahoo, Zoho).
+- Logic
+  - `IntegrationManager` handles connection lifecycle and execution for pluggable integrations.
+
+H. MCP (Model Context Protocol)
+- Endpoints:
+  - `/api/v1/mcp/*` → provider discovery, capabilities, execute commands (with user context and security metadata).
+  - `/api/v1/mcp-server/*` → capability listing and request execution (JWT via OAuth2PasswordBearer).
+- Logic
+  - `MCPManager` and `MCPServer` standardize commands, capabilities, security, and response structure.
+
+I. Assistant & General Queries
+- Assistant endpoints provide summarization/analysis patterns and chat-style responses.
+- General query endpoints (in `main_simple.py`) demonstrate weather, travel, finance, calendar, news, calculations → mock, safe responses.
+
+4) Orchestration & Flow
+- App lifespan (see `backend/main.py`):
+  - On startup: create `MCPManager`, `IntegrationManager`, `BrowserManager` and attach to `app.state`.
+  - On shutdown: close managers gracefully.
+- ServiceRegistry (see `backend/core/service_registry.py`): single hub wiring AI, assistant, persona, meeting insights, messaging clients, MCP, browser, model providers.
+- AI Flow (cloud-first):
+  - Request enters `AIService`/`CloudAIService` → try providers in order → return result or mock (never local by default).
+- Browser Flow:
+  - Create session → execute actions (navigate, click, wait, extract, etc.) → collect results → view sessions/capabilities.
+
+5) Security & Compliance
+- OAuth2PasswordBearer for MCP endpoints; other endpoints depend on `get_current_user` where applicable.
+- CORS: allow-all in dev; restrict in production.
+- Secrets/keys via env (OPENAI_API_KEY, ANTHROPIC_API_KEY, GROQ_API_KEY, TOGETHER_API_KEY, OPENROUTER_API_KEY, MS/Google/Zoho/Yahoo credentials).
+
+6) Key Data Contracts (selected)
+- HelloWorldResponse: { message: string, status: string }
+- AIResponse: { response: string, model_used: string, timestamp: string }
+- HealthResponse: { status: string, timestamp: string, services: { ... } }
+- BrowserSessionResponse: { session_id: string, message: string }
+- CalendarEvent: { id, title, start, end, attendees? }, CalendarResponse: { events[], total_count }
+- AssistantResponse: { response: string, timestamp: string, conversation_id?: string }
+- MCP types: see `backend/core/mcp.py`, `core/mcp_server.py` (MCPRequest, MCPResponse, MCPCapability).
+
+7) Frontend–Backend Mapping (examples)
+- `HelloWorld.tsx` → GET `/api/v1/hello`.
+- `PersonalizationDashboard.tsx` → `/api/v1/personalization/*` endpoints.
+- `HeadlessBrowserDashboard.tsx` → `/api/v1/browser/*` endpoints.
+- `services/api.ts` centralizes calls for hello, health, ai, browser, email, calendar, assistant, mcp.
+
+8) Dependencies (primary)
+- Backend: FastAPI, Uvicorn, Pydantic, Starlette, httpx/aiohttp, Playwright (browser), provider SDKs/HTTP APIs (OpenAI/Anthropic/Groq/OpenRouter when configured). Local LLMs are disabled by default for safety.
+- Frontend: React + TypeScript (CRA), react-scripts, axios (0.27.x), Jest + React Testing Library.
+
+9) Configuration & Environment
+- Ports: Backend 8000, Frontend 3000.
+- Config source: `backend/config.py` (env via `.env`).
+- API base for frontend: `http://localhost:8000/api/v1`.
+- CORS allow-all in dev.
+
+10) Testing & Quality Gates
+- Frontend: Jest tests for core components (HelloWorld, Health, Browser), modest coverage thresholds (branches/functions lower, statements/lines ≥20%).
+- Backend: Unit tests exist for core AI/agent flows (see `backend/tests`).
+
+11) Product Notes & Assumptions
+- AI is cloud-first. Local model loading is intentionally disabled to avoid heavy resource usage.
+- Many integrations provide mock responses if API keys are not present, enabling safe demos.
+- Orchestration is modular; providers can be swapped/configured via env without code changes.
+
+12) Future Enhancements (suggested)
+- Tighten auth across all endpoints (JWT/OAuth across the board).
+- Centralized audit logging and rate limiting for external integrations.
+- Provider health dashboards and configuration UI.
+- Expand test coverage and add backend contracts tests.

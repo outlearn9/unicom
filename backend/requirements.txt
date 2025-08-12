@@ -1,0 +1,153 @@
+fastapi>=0.68.0
+uvicorn>=0.15.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+sqlalchemy>=1.4.23
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-multipart>=0.0.5
+aiohttp>=3.8.1
+python-dotenv>=0.19.0
+openai>=0.27.0
+transformers>=4.30.0
+torch>=2.0.0
+torchaudio>=2.0.0
+spacy>=3.5.0
+langchain>=0.0.200
+vllm>=0.2.0
+accelerate>=0.27.0
+bitsandbytes>=0.41.0
+anthropic>=0.8.0
+huggingface_hub>=0.20.0
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.5.0/en_core_web_sm-3.5.0.tar.gz
+xx-ent-wiki-sm @ https://github.com/explosion/spacy-models/releases/download/xx_ent_wiki_sm-3.5.0/xx_ent_wiki_sm-3.5.0.tar.gz
+es-core-news-sm @ https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.5.0/es_core_news_sm-3.5.0.tar.gz
+spacy-langdetect>=0.1.2
+indic-transliteration>=2.3.0
+sentence-transformers>=2.2.0
+optimum>=1.16.0
+auto-gptq>=0.5.0
+llama-cpp-python>=0.2.0
+onnx>=1.13.0
+onnxruntime-gpu>=1.15.0
+tensorrt>=8.6.1
+optimum-nvidia>=1.1.0
+pytorch-quantization>=2.1.2
+deepspeed>=0.10.0
+flash-attn>=2.3.0
+einops>=0.6.0
+triton>=2.0.0
+safetensors>=0.3.0
+tokenizers>=0.13.0
+sentencepiece>=0.1.99
+protobuf>=4.22.0
+ninja>=1.11.0
+packaging>=23.0
+typing-extensions>=4.5.0
+datasets>=2.12.0
+evaluate>=0.4.0
+peft>=0.4.0
+trl>=0.7.0
+tiktoken>=0.4.0
+tenacity>=8.2.0
+# Meeting and Recording Dependencies
+vosk>=0.3.45
+whisper>=1.0.0
+wav2vec2>=0.1.0
+speechbrain>=0.5.15
+librosa>=0.10.0
+soundfile>=0.12.1
+pyannote.audio>=3.0.0
+resemblyzer>=0.1.0
+keybert>=0.7.0
+yake>=0.4.0
+rake-nltk>=1.0.0
+python-jose[cryptography]>=3.3.0
+# Video Meeting Provider SDKs
+zoom-python-client>=1.0.0
+google-api-python-client>=2.0.0
+microsoftgraphapi>=1.0.0
+webexteamssdk>=1.6.0
+jitsi-sdk>=0.1.0
+bigbluebutton-api-python>=0.0.11
+# Audio Processing
+numpy>=1.24.0
+scipy>=1.10.0
+sounddevice>=0.4.6
+resampy>=0.4.2
+pydub>=0.25.1
+audioread>=3.0.0
+# Optimization and Performance
+numba>=0.56.0
+cupy-cuda11x>=12.0.0  # Adjust CUDA version as needed
+# Video Processing
+opencv-python>=4.8.0
+av>=10.0.0
+moviepy>=1.0.3
+openai>=0.27.0
+websockets>=10.0
+aiomysql>=0.1.1
+redis>=4.0.0
+celery>=5.2.0
+requests>=2.26.0
+aiofiles>=0.8.0
+httpx>=0.23.0
+python-dateutil>=2.8.2
+PyJWT>=2.3.0
+
+# Email integration dependencies
+google-auth>=2.3.3
+google-auth-oauthlib>=0.4.6
+google-auth-httplib2>=0.1.0
+google-api-python-client>=2.0.0
+O365>=2.0.19
+msal>=1.20.0
+yagmail>=0.15.293
+pyicloud>=0.9.7
+jinja2>=3.0.0
+apscheduler>=3.9.1
+
+# Other integration dependencies
+slack-sdk>=3.19.0
+microsoft-graph-core>=1.0.0
+msal>=1.20.0
+azure-identity>=1.7.0
+msgraph-core>=0.2.2
+msgraph-sdk>=1.0.0
+azure-storage-blob>=12.9.0
+
+# Calendar integration dependencies
+google-auth-oauthlib>=0.4.6
+google-api-python-client>=2.0.0
+O365>=2.0.19
+caldav>=0.9.1
+icalendar>=4.0.7
+recurring-ical-events>=0.2.0
+pytz>=2021.1
+tzlocal>=2.1
+python-dateutil>=2.8.2
+
+# Video conferencing integration dependencies
+PyJWT>=2.3.0  # For Zoom JWT tokens
+aiohttp>=3.8.1  # For async HTTP requests
+google-auth>=2.3.3  # For Google Meet
+google-auth-oauthlib>=0.4.6
+google-api-python-client>=2.0.0
+msal>=1.20.0  # For Microsoft Teams
+msgraph-sdk>=1.0.0
+msgraph-core>=0.2.2
+
+# Recording and transcription dependencies
+# Free tier dependencies
+vosk>=0.3.44  # Free offline speech recognition
+librosa>=0.9.2  # Free audio processing
+transformers>=4.21.0  # Free machine translation and summarization
+torch>=1.9.0  # Required for transformers
+spacy>=3.3.0  # Free NLP
+keybert>=0.7.0  # Free keyword extraction
+# Premium tier dependencies (optional)
+openai-whisper>=1.0.0  # Premium transcription
+langchain>=0.0.200  # Premium summarization
+azure-cognitiveservices-speech>=1.25.0  # Premium speaker recognition
+openai>=0.27.0  # Premium GPT-4 analysis
+aiofiles>=23.1.0  # For async file operations

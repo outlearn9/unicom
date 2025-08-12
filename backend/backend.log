@@ -1,0 +1,38 @@
+INFO:     Will watch for changes in these directories: ['/Users/parasgupta/Documents/github_experiments/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [21222] using WatchFiles
+⚠️  Cloud AI config not available - using mock responses only
+INFO:     Started server process [21283]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+⚠️  Cloud AI config not available - using mock responses only
+⚠️  Cloud AI config not available - using mock responses only
+INFO:     127.0.0.1:53175 - "GET /api/v1/ai/providers HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53177 - "GET /api/v1/ai/provider-status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53183 - "POST /api/v1/ai/configure-fallback HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53194 - "GET /api/v1/hello HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53194 - "GET /api/v1/hello HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'core/ai/ai_config.py', 'main_simple.py', 'core/ai/cloud_ai_service.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21283]
+INFO:     Started server process [21993]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'main_simple.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [21993]
+INFO:     Started server process [22038]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'main_simple.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [22038]
+INFO:     Started server process [22052]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
